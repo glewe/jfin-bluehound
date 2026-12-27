@@ -20,7 +20,8 @@ A cinematic, technical, space-style theme for [Jellyfin](https://jellyfin.org), 
 2. Paste this line into **Custom CSS code**:
 
    ```css
-   @import url("https://cdn.jsdelivr.net/gh/glewe/jfin-bluehound@main/jfin-bluehound.css");
+   /* @import url("https://cdn.jsdelivr.net/gh/glewe/jfin-bluehound@main/jfin-bluehound.css"); */
+   @import url("https://cdn.jsdelivr.net/gh/glewe/jfin-bluehound@7756936/jfin-bluehound.css");
    ```
 
 3. Save, then reload the page with **Ctrl+F5**.
@@ -48,3 +49,4 @@ To stay on a fixed version, replace `@main` in the address with a release tag or
 ## Fonts
 
 [Michroma](assets/fonts/OFL-Michroma.txt) and [Saira Semi Condensed](assets/fonts/OFL-SairaSemiCondensed.txt) are included under the SIL Open Font License.
+

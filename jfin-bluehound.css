@@ -81,6 +81,9 @@
     --bh-scan-every: 28s;
     --bh-glint-every: 17s;
     --bh-scan-strength: 0.07;
+
+    /* Card size under the mouse pointer: 1 turns the zoom off */
+    --bh-card-zoom: 1.06;
 }
 
 /* Jellyfin's own theme variables, so most components follow without extra rules */
@@ -314,7 +317,19 @@ html {
     background-repeat: no-repeat;
 }
 
+/* Mouse only: on touch screens a tapped card would stay enlarged */
 @media (hover: hover) {
+    .card-hoverable .cardBox {
+        transition: transform 0.2s ease;
+    }
+
+    /* The whole box grows, so the artwork never covers its own title */
+    .card-hoverable:hover .cardBox {
+        position: relative;
+        z-index: 1;
+        transform: scale(var(--bh-card-zoom));
+    }
+
     .card-hoverable:hover .cardBox:not(.visualCardBox) .cardScalable {
         box-shadow: 0 0 16px rgba(var(--bh-accent), 0.4);
     }
@@ -705,6 +720,12 @@ html {
 
 @media (prefers-reduced-motion: reduce) {
     .cardBox:not(.visualCardBox) .cardScalable {
+        transition: none;
+    }
+
+    .card-hoverable .cardBox,
+    .card-hoverable:hover .cardBox {
+        transform: none;
         transition: none;
     }
 
