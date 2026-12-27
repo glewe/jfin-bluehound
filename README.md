@@ -20,8 +20,7 @@ A cinematic, technical, space-style theme for [Jellyfin](https://jellyfin.org), 
 2. Paste this line into **Custom CSS code**:
 
    ```css
-   /* @import url("https://cdn.jsdelivr.net/gh/glewe/jfin-bluehound@main/jfin-bluehound.css"); */
-   @import url("https://cdn.jsdelivr.net/gh/glewe/jfin-bluehound@7756936/jfin-bluehound.css");
+   @import url("https://cdn.jsdelivr.net/gh/glewe/jfin-bluehound@main/jfin-bluehound.css");
    ```
 
 3. Save, then reload the page with **Ctrl+F5**.
