@@ -76,6 +76,11 @@
 
     --bh-font-data: "BH Saira", "Noto Sans", sans-serif;
     --bh-font-title: "BH Michroma", "BH Saira", "Noto Sans", sans-serif;
+
+    /* Ambient motion: how often each effect runs, and how visible the scan is */
+    --bh-scan-every: 28s;
+    --bh-glint-every: 17s;
+    --bh-scan-strength: 0.07;
 }
 
 /* Jellyfin's own theme variables, so most components follow without extra rules */
@@ -636,7 +641,55 @@ html {
 }
 
 /* -------------------------------------------------------------------
-   15. Small screens and reduced motion
+   15. Ambient motion
+   Each effect moves for a short part of its cycle and then rests out of
+   sight. Only transform and opacity are animated.
+   ------------------------------------------------------------------- */
+/* A scan band passes down the background, behind all content */
+.backgroundContainer:not(.backgroundContainer-transparent)::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: 0;
+    height: 20vh;
+    pointer-events: none;
+    opacity: 0;
+    background: linear-gradient(180deg, transparent, rgba(var(--bh-cyan), var(--bh-scan-strength)));
+    border-bottom: 1px solid rgba(var(--bh-cyan), 0.2);
+    animation: bh-scan var(--bh-scan-every) linear 4s infinite;
+}
+
+/* A short glint runs along the lower edge of the header */
+.MuiAppBar-root:has(.MuiToolbar-root)::after {
+    content: "";
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    width: 20%;
+    height: 1px;
+    pointer-events: none;
+    opacity: 0;
+    background: linear-gradient(90deg, transparent, rgb(var(--bh-cyan)), transparent);
+    animation: bh-glint var(--bh-glint-every) ease-in-out 2s infinite;
+}
+
+/* The band is 20vh high, so 500% carries it one full screen down */
+@keyframes bh-scan {
+    0% { transform: translateY(-100%); opacity: 1; }
+    25% { transform: translateY(500%); opacity: 1; }
+    25.1%, 100% { transform: translateY(500%); opacity: 0; }
+}
+
+/* 400% of its own 20% width ends flush with the right edge */
+@keyframes bh-glint {
+    0% { transform: translateX(0); opacity: 0; }
+    3%, 11% { opacity: 1; }
+    14%, 100% { transform: translateX(400%); opacity: 0; }
+}
+
+/* -------------------------------------------------------------------
+   16. Small screens and reduced motion
    ------------------------------------------------------------------- */
 @media (max-width: 40em) {
     .sectionTitle,
@@ -653,5 +706,10 @@ html {
 @media (prefers-reduced-motion: reduce) {
     .cardBox:not(.visualCardBox) .cardScalable {
         transition: none;
+    }
+
+    .backgroundContainer:not(.backgroundContainer-transparent)::after,
+    .MuiAppBar-root:has(.MuiToolbar-root)::after {
+        animation: none;
     }
 }

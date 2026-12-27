@@ -4,7 +4,7 @@ A cinematic, technical, space-style theme for [Jellyfin](https://jellyfin.org), 
 
 ## Features
 
-- Cyan HUD look with subtle frames, glow and very little motion
+- Cyan HUD look with subtle frames, glow and very little motion: an occasional background scan and header glint, both off when the device asks for reduced motion
 - Bluehound wallpaper in Full HD and 4K, with media backdrops and a HUD overlay on detail pages
 - Fonts and images are served with the theme, with no other third-party sources
 - Covers the home, library, detail, login and video player pages, and dialogs (not the admin dashboard)
